@@ -22,10 +22,41 @@
     <div class="stage" id="stage" data-mode="auto">
       <section class="app" id="app" data-layout="landscape" aria-label="Handshake landscape job-search concept prototype">
         <header class="app-header">
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open application navigation" aria-controls="portal-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button>
           <div class="brand"><img class="app-wordmark" src="assets/handshake_logo2.png" alt="Handshake"></div>
           <span class="prototype-label">Prototype with made-up data</span>
           <span class="avatar" aria-label="Demo student: Jordan Ellis">JE</span>
         </header>
+        <div class="app-shell">
+          <button type="button" id="nav-backdrop" class="nav-backdrop" aria-label="Close application navigation" tabindex="-1" hidden></button>
+          <nav id="portal-nav" class="portal-nav" aria-label="Application navigation">
+            <div class="portal-nav-group">
+              <button type="button" class="portal-link" data-section="home"><span aria-hidden="true">⌂</span>Home</button>
+              <button type="button" class="portal-link active" data-section="jobs" aria-current="page"><span aria-hidden="true">▤</span>Jobs</button>
+              <button type="button" class="portal-link" data-section="career-center"><span aria-hidden="true">◇</span>Career center</button>
+            </div>
+            <div class="portal-nav-group">
+              <button type="button" class="portal-link" data-section="inbox"><span aria-hidden="true">✉</span>Inbox</button>
+              <button type="button" class="portal-link" data-section="events"><span aria-hidden="true">▦</span>Events</button>
+              <button type="button" class="portal-link" data-section="people"><span aria-hidden="true">◎</span>People</button>
+              <button type="button" class="portal-link" data-section="employers"><span aria-hidden="true">▣</span>Employers</button>
+              <button type="button" class="portal-link" data-section="feed"><span aria-hidden="true">≋</span>Feed</button>
+            </div>
+            <div class="portal-nav-group">
+              <button type="button" class="portal-link" data-section="ai-skills-studio"><span aria-hidden="true">✦</span>AI Skills Studio</button>
+              <button type="button" class="portal-link" data-section="showcase"><span aria-hidden="true">◇</span>Showcase</button>
+            </div>
+            <div class="portal-nav-group ai-nav-group">
+              <button type="button" class="portal-link" id="ai-work-toggle" data-section="ai-work" aria-expanded="true" aria-controls="ai-work-links"><span aria-hidden="true" class="ai-work-chevron">⌄</span>AI work</button>
+              <div id="ai-work-links" class="portal-subnav">
+                <button type="button" class="portal-link" data-section="projects">Projects</button>
+                <button type="button" class="portal-link" data-section="payments">Payments</button>
+                <button type="button" class="portal-link" data-section="referrals">Referrals</button>
+              </div>
+            </div>
+          </nav>
+          <div class="app-main">
+          <div id="jobs-view" class="jobs-view">
         <nav class="app-nav" aria-label="Job navigation">
           <button class="nav-button active" data-tab="jobs" aria-current="page"><span aria-hidden="true">⌕</span> Discover jobs</button>
           <button class="nav-button" data-tab="saved"><span aria-hidden="true">♡</span> Saved <span id="saved-count" class="count">0</span></button>
@@ -50,6 +81,10 @@
             <div id="job-detail" class="job-detail"></div>
           </section>
         </div>
+          </div>
+          <section id="section-view" class="section-view" aria-labelledby="section-title" hidden></section>
+          </div>
+        </div>
         <footer class="app-footer"><span><span class="status-dot"></span><span id="layout-status">Landscape · split view</span></span><span>All activity stays in this demo.</span></footer>
       </section>
     </div>
@@ -58,6 +93,7 @@
   <dialog id="apply-dialog" aria-labelledby="apply-title"><form method="dialog" class="dialog-body"><div class="dialog-icon" aria-hidden="true">↗</div><h2 id="apply-title">Mock application</h2><p id="apply-message"></p><p class="dialog-note">No documents are uploaded and nothing is sent to an employer.</p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="primary">Confirm demo application</button></div></form></dialog>
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="model.js" defer></script>
+  <script src="sections.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
