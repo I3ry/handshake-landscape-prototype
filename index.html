@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f0f5f4">
+  <title>Career Compass | Landscape prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="workspace">
+    <header class="demo-header">
+      <div class="demo-title"><span class="project-mark" aria-hidden="true">↔</span><div><p class="eyebrow">HANDSHAKE FEATURE CHALLENGE</p><h1>Landscape job discovery</h1></div></div>
+      <div class="preview-controls" role="group" aria-label="Preview orientation">
+        <button data-preview="auto" aria-pressed="true">Auto</button>
+        <button data-preview="portrait" aria-pressed="false"><span class="orientation portrait-icon"></span>Portrait</button>
+        <button data-preview="landscape" aria-pressed="false"><span class="orientation landscape-icon"></span>Landscape</button>
+      </div>
+    </header>
+    <div class="stage" id="stage" data-mode="auto">
+      <section class="app" id="app" data-layout="landscape" aria-label="Career Compass job-search prototype">
+        <header class="app-header">
+          <div class="brand"><span class="brand-mark" aria-hidden="true">C</span><span>Career Compass</span></div>
+          <span class="prototype-label">Prototype with made-up data</span>
+          <span class="avatar" aria-label="Demo student: Jordan Ellis">JE</span>
+        </header>
+        <nav class="app-nav" aria-label="Job navigation">
+          <button class="nav-button active" data-tab="jobs" aria-current="page"><span aria-hidden="true">⌕</span> Discover jobs</button>
+          <button class="nav-button" data-tab="saved"><span aria-hidden="true">♡</span> Saved <span id="saved-count" class="count">0</span></button>
+        </nav>
+        <div class="content" id="content">
+          <section class="list-pane" id="list-pane" aria-label="Job results">
+            <div class="list-heading">
+              <h2 id="list-title">Find your next opportunity</h2>
+              <label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search jobs, companies, skills" autocomplete="off"></label>
+              <div class="filters" role="group" aria-label="Job type filters">
+                <button data-filter="all" aria-pressed="true">All</button>
+                <button data-filter="internship" aria-pressed="false">Internships</button>
+                <button data-filter="full-time" aria-pressed="false">Full-time</button>
+                <button data-filter="remote" aria-pressed="false">Remote</button>
+              </div>
+              <div class="results-meta"><span id="results-count" aria-live="polite"></span><span>Most relevant</span></div>
+            </div>
+            <div class="job-list" id="job-list"></div>
+          </section>
+          <section class="detail-pane" id="detail-pane" aria-label="Selected job" tabindex="-1">
+            <div class="back-bar"><button id="back-button" class="text-button">← Back to jobs</button></div>
+            <div id="job-detail" class="job-detail"></div>
+          </section>
+        </div>
+        <footer class="app-footer"><span><span class="status-dot"></span><span id="layout-status">Landscape · split view</span></span><span>All activity stays in this demo.</span></footer>
+      </section>
+    </div>
+    <div class="demo-caption"><span id="preview-hint">Resize or rotate your device to switch layouts.</span><button id="reset-demo" class="text-button">Reset demo</button></div>
+  </main>
+  <dialog id="apply-dialog" aria-labelledby="apply-title"><form method="dialog" class="dialog-body"><div class="dialog-icon" aria-hidden="true">↗</div><h2 id="apply-title">Mock application</h2><p id="apply-message"></p><p class="dialog-note">No documents are uploaded and nothing is sent to an employer.</p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="primary">Confirm demo application</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

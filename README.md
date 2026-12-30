@@ -1,2 +1,39 @@
-# handshake-landscape-prototype
-Student job-discovery concept with responsive portrait and landscape layouts and fictional data.
+# Landscape job discovery — Handshake feature challenge
+
+An independent, student-facing prototype exploring how the Handshake mobile job-search experience could adapt to landscape orientation. **Career Compass** is an original concept interface, not an official Handshake client. Every listing and demo identity is fictional. The app never connects to Handshake or submits real applications.
+
+## Problem and scope
+
+The student observation underlying this project is that the Handshake mobile app remains in portrait when the device is turned sideways. This can interrupt someone using a tablet on a keyboard stand or a phone mounted sideways. Instead of designing an entire career app, this prototype focuses on finding a job, reading its details, saving it, and submitting a mock application. The proposed landscape layout keeps results and the selected job side by side; portrait uses one pane at a time. Official mobile documentation confirms the job-search flow exists but does not establish orientation support; see `PRODUCT_NOTES.md` for the verification plan and other assumptions.
+
+## Run and try it
+
+No install or API key is required. Open `index.html` in a browser, or run `node server.js` from the project directory and visit `http://localhost:4180`.
+
+1. Search for **Python** and open Software Engineering Intern or Data Analytics Intern.
+2. On a desktop-sized screen, select Portrait, then Landscape. On a phone, physically rotate the device with orientation lock off. Auto follows the viewport.
+3. Save a role, open Saved, and switch orientations again. The app preserves the selected role and search state when changing orientation.
+4. Open a job and use **Apply (demo)**, then confirm. The confirmation changes local UI state only.
+
+Run `node --test model.test.js` for the eight model tests.
+
+## Implementation decision
+
+The project uses plain HTML, CSS and JavaScript so anyone can inspect or host it without a build process. `model.js` contains a fictional dataset plus pure search, filter, selection and layout functions; `app.js` owns user interaction and state; `styles.css` handles layout and touch-friendly resizing. Orientation changes only update presentation, rather than reinitializing application state. The selected job, tab, query, filters, saves and mock applications live in memory and reset when the page is reloaded. This separation makes responsive behavior testable and avoids a backend, account permissions, and real student information.
+
+## AI use and agent working rules
+
+ChatGPT helped scope the idea, implement the responsive prototype, generate fictional listings, draft documentation, and create automated tests. The initial problem and motivation came from the student's own observation; the student should verify the device behavior and review the code before submitting. Rules for agent work: keep the scope to one student flow; never access or import account data; invent all people and listings; distinguish tested behavior from assumptions; do not impersonate Handshake or reproduce its proprietary interface; make changes small and inspectable; run tests before publishing.
+
+One AI output changed: the initial notion of merely rotating the same portrait page was replaced by a split-view layout that uses the additional horizontal space. A side-by-side list and detail pane makes it easier to explore multiple roles without repeatedly leaving the results. This is a prototype decision to validate, not claimed user-research evidence.
+
+## Assumptions and limitations
+
+- The user's reported portrait restriction is specific to their observed mobile environment; mobile version, device, and exact steps still need to be recorded by the student.
+- The prototype is a responsive web demonstration, not a modification of the native Handshake apps. It does not force device orientation or override OS rotation lock.
+- Landscape provides two panes; portrait provides navigation from list to detail. This is a proposed improvement, not an existing Handshake behavior claim.
+- Jobs and identities are invented. Applications, saved roles and searches are simulated entirely locally. There are no accounts, networking requests to employers, authentication, or production data.
+- Search is case-insensitive, matches all keywords, and uses a small static set. Loading/network errors do not occur in this local-data design; empty results and empty saved states are represented.
+- The interface intentionally remains visually distinct. Student job-search concepts are present without claiming a pixel-for-pixel product match.
+
+For a release checklist, a draft submission and usability verification, see `PRODUCT_NOTES.md`.

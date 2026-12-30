@@ -1,0 +1,63 @@
+(() => {
+  'use strict';
+  const {filteredJobs,resolveSelection,resolveLayout} = window.CareerModel;
+  const $ = id => document.getElementById(id);
+  const app=$('app'), stage=$('stage'), list=$('job-list'), pane=$('detail-pane'), detail=$('job-detail'), search=$('search');
+  const dialog=$('apply-dialog');
+  const state={query:'',filter:'all',tab:'jobs',saved:[],applied:[],selectedId:'j1',screen:'list',preview:'auto',layout:'landscape'};
+  let toastTimer, applicationId=null;
+  const compact=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:560px) and (orientation:landscape)');
+  const create = (tag, className, content) => { const el=document.createElement(tag); if(className) el.className=className; if(content!==undefined) el.textContent=content; return el; };
+  function icon(job){const el=create('span','company-icon',job.initials);el.style.backgroundColor=job.color;el.style.color=job.text;el.setAttribute('aria-hidden','true');return el;}
+  function notify(message){clearTimeout(toastTimer);const toast=$('toast');toast.textContent=message;toast.hidden=false;toastTimer=setTimeout(()=>toast.hidden=true,2500);}
+  function selectJob(id){state.selectedId=id;state.screen='detail';pane.scrollTop=0;render();if(state.layout==='portrait') pane.focus({preventScroll:true});}
+  function save(id){const index=state.saved.indexOf(id),selected=state.selectedId; if(index===-1){state.saved.push(id);notify('Job saved.');}else{state.saved.splice(index,1);notify('Job removed from saved jobs.');} render();if(state.tab==='saved'&&selected!==state.selectedId&&state.layout==='portrait'){state.screen='list';app.dataset.screen='list';}}
+  function layout(){
+    const preview=compact.matches?'auto':state.preview;
+    state.layout=resolveLayout(preview,innerWidth,innerHeight);
+    stage.dataset.mode=preview;app.dataset.layout=state.layout;app.dataset.screen=state.screen;
+    $('layout-status').textContent=state.layout==='landscape'?'Landscape · split view':'Portrait · single view';
+    $('preview-hint').textContent=preview==='auto'?'Resize or rotate your device to switch layouts.':'Rotate the preview without losing your search or selection.';
+    document.querySelectorAll('[data-preview]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.preview===preview)));
+  }
+  function renderCard(job){
+    const card=create('article','job-card'+(job.id===state.selectedId?' selected':''));
+    const open=create('button','job-open');open.type='button';open.setAttribute('aria-label',`View ${job.name} at ${job.company}`);open.dataset.jobId=job.id;
+    if(job.id===state.selectedId)open.setAttribute('aria-current','true');
+    open.append(create('span','job-name',job.name),create('span','company-name',job.company),create('span','card-meta',`${job.location} · ${job.mode}`),create('span','pill',job.type));
+    open.addEventListener('click',()=>selectJob(job.id));
+    const saved=state.saved.includes(job.id),btn=create('button','save-button',saved?'♥':'♡');btn.type='button';btn.setAttribute('aria-pressed',String(saved));btn.setAttribute('aria-label',`${saved?'Unsave':'Save'} ${job.name}`);btn.dataset.saveId=job.id;btn.addEventListener('click',()=>save(job.id));
+    card.append(icon(job),open,btn);return card;
+  }
+  function empty(title,body,detailMode=false){const box=create('div','empty'+(detailMode?' detail-empty':''));box.append(create('span','empty-symbol',detailMode?'↔':'⌕'),create('h3','',title),create('p','',body));return box;}
+  function section(title,text,items){const wrapper=create('section','detail-section');wrapper.append(create('h3','',title));if(text)wrapper.append(create('p','',text));if(items){const ul=create('ul');items.forEach(item=>ul.append(create('li','',item)));wrapper.append(ul);}return wrapper;}
+  function renderDetail(job){
+    detail.replaceChildren();if(!job){detail.append(empty('No job selected','Try a different search or choose a saved job.',true));return;}
+    const companyRow=create('div','company-row'),info=create('div','company-info');info.append(create('strong','',job.company),create('small','','Fictional employer'));companyRow.append(icon(job),info);
+    const tags=create('div','detail-tags');[job.type,job.mode,...job.skills].forEach(tag=>tags.append(create('span','pill',tag)));
+    const actions=create('div','detail-actions');const applied=state.applied.includes(job.id),saved=state.saved.includes(job.id);
+    const apply=create('button','primary',applied?'✓ Demo application submitted':'Apply (demo)');apply.type='button';apply.disabled=applied;apply.dataset.applyId=job.id;apply.addEventListener('click',()=>{applicationId=job.id;$('apply-message').textContent=`Submit a pretend application for ${job.name} at ${job.company}?`;dialog.returnValue='';dialog.showModal();});
+    const saveBtn=create('button','secondary',saved?'♥ Saved':'♡ Save job');saveBtn.type='button';saveBtn.setAttribute('aria-pressed',String(saved));saveBtn.dataset.saveId=job.id;saveBtn.addEventListener('click',()=>save(job.id));actions.append(apply,saveBtn);
+    const facts=create('div','facts');[['Compensation',job.pay],['Program',job.duration],['Location',job.location],['Apply by',job.deadline]].forEach(([label,value])=>{const fact=create('div','fact');fact.append(create('span','',label),create('strong','',value));facts.append(fact);});
+    detail.append(companyRow,create('h2','detail-title',job.name),create('p','detail-location',`${job.location} · ${job.mode}`),tags,actions,facts,section('About the role',job.about),section('What you’ll do',null,job.tasks));
+  }
+  function render(){
+    const previousFocus=document.activeElement;const savedFocus=previousFocus?.dataset?.saveId,jobFocus=previousFocus?.dataset?.jobId,focusInDetail=detail.contains(previousFocus);const position=list.scrollTop,previousDetailTop=pane.scrollTop;
+    const jobs=filteredJobs(state),old=state.selectedId;state.selectedId=resolveSelection(jobs,old);if(!state.selectedId)state.screen='list';
+    $('saved-count').textContent=state.saved.length;$('list-title').textContent=state.tab==='saved'?'Your saved jobs':'Find your next opportunity';$('results-count').textContent=`${jobs.length} ${jobs.length===1?'job':'jobs'}`;
+    document.querySelectorAll('[data-tab]').forEach(btn=>{const active=btn.dataset.tab===state.tab;btn.classList.toggle('active',active);if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');});
+    document.querySelectorAll('[data-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===state.filter)));
+    list.replaceChildren(...jobs.map(renderCard));if(!jobs.length)list.append(empty(state.tab==='saved'&&!state.saved.length?'No saved jobs yet':'No matching jobs',state.tab==='saved'&&!state.saved.length?'Save a job from Discover to find it here later.':'Try another keyword or change your filters.'));
+    list.scrollTop=position;renderDetail(jobs.find(job=>job.id===state.selectedId));pane.scrollTop=old===state.selectedId?previousDetailTop:0;layout();
+    if(savedFocus){const parent=focusInDetail?detail:list;parent.querySelector(`[data-save-id="${savedFocus}"]`)?.focus({preventScroll:true});}else if(jobFocus&&state.layout==='landscape')list.querySelector(`[data-job-id="${jobFocus}"]`)?.focus({preventScroll:true});
+  }
+  search.addEventListener('input',()=>{state.query=search.value;state.screen='list';list.scrollTop=0;render();});
+  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;state.screen='list';list.scrollTop=0;render();}));
+  document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{state.tab=btn.dataset.tab;state.query='';state.filter='all';state.screen='list';search.value='';list.scrollTop=0;render();}));
+  document.querySelectorAll('[data-preview]').forEach(btn=>btn.addEventListener('click',()=>{state.preview=btn.dataset.preview;layout();}));
+  $('back-button').addEventListener('click',()=>{state.screen='list';layout();list.querySelector(`[data-job-id="${state.selectedId}"]`)?.focus({preventScroll:true});});
+  window.addEventListener('resize',layout);compact.addEventListener('change',layout);
+  dialog.addEventListener('close',()=>{if(dialog.returnValue==='confirm'&&applicationId){if(!state.applied.includes(applicationId))state.applied.push(applicationId);notify('Demo application submitted. No real data was sent.');render();}applicationId=null;});
+  $('reset-demo').addEventListener('click',()=>{Object.assign(state,{query:'',filter:'all',tab:'jobs',saved:[],applied:[],selectedId:'j1',screen:'list',preview:'auto'});search.value='';list.scrollTop=0;pane.scrollTop=0;render();notify('Demo reset.');});
+  render();
+})();
