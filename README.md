@@ -2,13 +2,15 @@
 
 An independent, student-facing prototype exploring how the Handshake mobile job-search experience could adapt to landscape orientation. **Career Compass** is an original concept interface, not an official Handshake client. Every listing and demo identity is fictional. The app never connects to Handshake or submits real applications.
 
+**Live prototype:** [handshake-landscape-prototype.vercel.app](https://handshake-landscape-prototype.vercel.app/)
+
 ## Problem and scope
 
 The student observation underlying this project is that the Handshake mobile app remains in portrait when the device is turned sideways. This can interrupt someone using a tablet on a keyboard stand or a phone mounted sideways. Instead of designing an entire career app, this prototype focuses on finding a job, reading its details, saving it, and submitting a mock application. The proposed landscape layout keeps results and the selected job side by side; portrait uses one pane at a time. Official mobile documentation confirms the job-search flow exists but does not establish orientation support; see `PRODUCT_NOTES.md` for the verification plan and other assumptions.
 
 ## Run and try it
 
-No install or API key is required. Open `index.html` in a browser, or run `node server.js` from the project directory and visit `http://localhost:4180`.
+No install or API key is required. Open `index.html` in a browser, or run `node server.js` from the project directory and visit `http://localhost:4187`. To choose another port, set the `PORT` environment variable.
 
 1. Search for **Python** and open Software Engineering Intern or Data Analytics Intern.
 2. On a desktop-sized screen, select Portrait, then Landscape. On a phone, physically rotate the device with orientation lock off. Auto follows the viewport.

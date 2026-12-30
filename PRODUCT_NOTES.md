@@ -44,16 +44,23 @@ I chose landscape adaptability because it improves an existing core student task
 
 Measure task time, unnecessary navigation taps, selection retention and task completion across portrait and landscape. Ask participants whether the layout worked better for their device setup. At a minimum test a phone and a tablet, with both screen orientations and orientation lock disabled. These are proposed tests, not research results.
 
+### Verified prototype checks (December 30, 2026)
+
+- Eight automated model tests passed in Node.js 24.
+- Opened the deployed Vercel production page, searched Python, selected Data Analytics Intern, switched to portrait, and returned to landscape. The same job and search remained selected, and the two landscape panes were visible.
+- Saved the selected role, opened Saved, and confirmed the demo application. The UI displayed the locally simulated submission confirmation.
+- Inspected both layouts through the desktop preview controls. Physical-device rotation, private-window testing, and the actual Handshake app's portrait limitation still need independent verification.
+
 ## 6. Screenshot and submission checklist
 
 - [ ] Independently verify the mobile app's orientation limitation and document discovery observations.
 - [ ] Capture your prototype in landscape for the submission cover.
 - [ ] Compare the real student flow and prototype side by side without exporting or publishing any real student or recruiter information. If capturing the real screen, redact all data first and keep that reference private. The original prototype intentionally does not recreate the proprietary interface exactly.
-- [ ] Make the public source repository available and verify the README.
-- [ ] Enable public GitHub Pages (repository **Settings → Pages → Deploy from a branch → main / root**) or publish through another static host.
+- [x] Make the public [source repository](https://github.com/I3ry/handshake-landscape-prototype) available with the README.
+- [x] Publish the [static prototype](https://handshake-landscape-prototype.vercel.app/) to Vercel production (GitHub Pages was configured but not serving the site at the time of verification).
 - [ ] Open the final public URL in a private browser window and complete the flow.
 - [ ] Supply the repository link, cover image, and short description.
 
 ## 7. Submission description (draft, under 500 characters with a typical live URL)
 
-I chose to explore landscape support after noticing that Handshake's mobile app stayed in portrait on my device. My prototype adapts job discovery to a split-screen layout, so students can browse listings and review details without losing their place. I kept the scope focused on one student flow with search, saved jobs, and a mock application. Live: [PUBLIC URL]
+I chose to explore landscape support after noticing that Handshake's mobile app stayed in portrait on my device. My prototype adapts job discovery to a split-screen layout, so students can browse listings and review details without losing their place. I kept the scope focused on one student flow with search, saved jobs, and a mock application. Live: https://handshake-landscape-prototype.vercel.app/

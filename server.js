@@ -8,4 +8,4 @@ http.createServer((req,res)=>{
   if(!name){res.writeHead(404).end('Not found');return;}
   res.setHeader('Content-Type',types[path.extname(name)]);
   fs.createReadStream(path.join(__dirname,name)).on('error',()=>res.writeHead(500).end('Unable to read file')).pipe(res);
-}).listen(4180,'127.0.0.1',()=>console.log('Preview available at http://localhost:4180'));
+}).listen(Number(process.env.PORT)||4187,'127.0.0.1',function(){console.log(`Preview available at http://localhost:${this.address().port}`);});
