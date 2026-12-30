@@ -29,3 +29,11 @@ test('all application and account destinations have matching HTML controls',()=>
   for(const id of navigationIds)assert.ok(html.includes(`data-section="${id}"`),id);
   for(const id of accountIds)assert.ok(html.includes(`data-account="${id}"`),id);
 });
+test('primary navigation icons use matching inline vector symbols',()=>{
+  const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'index.html'),'utf8');
+  for(const id of navigationIds.slice(0,11)){
+    const button=html.match(new RegExp('<button[^>]+data-section="'+id+'"[^>]*>(.*?)</button>'))?.[1];
+    const symbol=button?.match(/href="#(icon-[a-z-]+)"/)?.[1];
+    assert.ok(symbol&&html.includes(`id="${symbol}"`),id);
+  }
+});

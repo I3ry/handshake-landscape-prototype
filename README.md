@@ -19,7 +19,7 @@ No install or API key is required. Open `index.html` in a browser, or run `node 
 5. Use the app navigation rail in large landscape previews, or open the navigation drawer in portrait and compact landscape. Other requested student tabs include Home, Career center, Inbox, Events, People, Employers, Feed, AI Skills Studio, Showcase, and AI work (Projects, Payments, Referrals). These are lightweight fictional context screens rather than implementations of the real services. Returning to Jobs preserves its prior search and selection.
 6. Select the **JE** student avatar to open the account menu. Profile, My jobs, Meetings, Documents, Career interests, Notification preferences, School connections, Settings, Support, Help center, Terms of Service and Log out all open a demo page. **My jobs** uses the current session's saved and applied job IDs. Account preferences are reversible local mock actions; documents, support, terms and log out do not access any real service or account.
 
-Run `node --test model.test.js sections.test.js` for the thirteen model and navigation-content tests.
+Run `node --test model.test.js sections.test.js` for the fourteen model, navigation-content and icon-reference tests.
 
 ## Implementation decision
 
@@ -39,5 +39,6 @@ One AI output changed: the initial notion of merely rotating the same portrait p
 - Jobs and identities are invented. Applications, saved roles and searches are simulated entirely locally. There are no accounts, networking requests to employers, authentication, or production data.
 - Search is case-insensitive, matches all keywords, and uses a small static set. Loading/network errors do not occur in this local-data design; empty results and empty saved states are represented.
 - The interface intentionally remains visually distinct. Student job-search concepts are present without claiming a pixel-for-pixel product match.
+- Navigation uses original outline vector illustrations of standard icon concepts (compass, building, graduation cap, envelope, calendar, people, badge, feed, ladder, and rocket). These are not copied proprietary icon files.
 
 For a release checklist, a draft submission and usability verification, see `PRODUCT_NOTES.md`.

@@ -146,3 +146,18 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,.job-card:has(
 .account-browse{margin-top:14px}
 @media(max-width:700px) and (orientation:portrait){.account-menu{right:8px;width:min(310px,calc(100% - 16px))}.account-group button{min-height:42px;padding:10px 11px;font-size:14px}}
 @media(max-height:560px) and (orientation:landscape){.account-menu{max-height:calc(100cqh - 61px);right:8px}.account-group button{min-height:32px}.account-menu-heading{padding:7px}}
+
+/* Original vector line icons: consistent vocabulary and styling at every size. */
+.icon-definitions{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ui-icon{width:19px;height:19px;display:inline-block;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.portal-link>.ui-icon{width:18px;height:18px;color:#476761;flex:none}
+.portal-link.active>.ui-icon{color:var(--lime)}
+.app[data-nav-mode=drawer] .portal-link>.ui-icon{width:22px;height:22px}
+.menu-toggle>.ui-icon{width:22px;height:22px;stroke-width:1.9}
+.nav-button>.ui-icon{width:18px;height:18px}
+.search>.ui-icon{width:18px;height:18px;color:var(--muted)}
+.save-button>.ui-icon{width:17px;height:17px}
+.save-button[aria-pressed=true]>.ui-icon,.save-detail[aria-pressed=true]>.ui-icon{fill:currentColor}
+.save-detail,.back-bar .text-button,.detail-actions .primary:has(.ui-icon){display:inline-flex;align-items:center;gap:6px}
+.save-detail>.ui-icon,.back-bar .ui-icon,.detail-actions .primary>.ui-icon{width:16px;height:16px}
+.empty-symbol>.ui-icon,.dialog-icon>.ui-icon{width:23px;height:23px}

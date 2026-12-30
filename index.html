@@ -10,6 +10,26 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M3.5 21V8l9-5v18M12.5 10.5h8V21H3.5M7 10.5h2M7 14h2M7 17.5h2M16 14h2M16 17.5h2"/></symbol>
+    <symbol id="icon-graduation" viewBox="0 0 24 24"><path d="m2.5 9.5 9.5-5 9.5 5-9.5 5zM6 11.5v6c3.7 2.9 8.3 2.9 12 0v-6M21.5 9.5v5"/></symbol>
+    <symbol id="icon-envelope" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.25L20.5 7"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/></symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.25"/><path d="M2.5 20v-1.4c0-3 2.3-5.1 6.5-5.1s6.5 2.1 6.5 5.1V20M16 5a3.2 3.2 0 0 1 0 6.3M17.5 14c2.5.4 4 2 4 4.6V20"/></symbol>
+    <symbol id="icon-badge" viewBox="0 0 24 24"><rect x="5.5" y="6.5" width="13" height="15" rx="2"/><path d="M9 6.5V4.8a3 3 0 0 1 6 0v1.7"/><circle cx="12" cy="12" r="2.35"/><path d="M8.5 18c.4-2.3 2-3.3 3.5-3.3s3.1 1 3.5 3.3"/></symbol>
+    <symbol id="icon-feed" viewBox="0 0 24 24"><rect x="4" y="6.5" width="16" height="11" rx="1.5"/><path d="M4 3h16M4 21h16"/></symbol>
+    <symbol id="icon-ladder" viewBox="0 0 24 24"><path d="M5 22 11 2M15 22 21 2M9.8 6h9.8M8.5 10h9.8M7 14.5h9.8M5.8 19h9.8"/></symbol>
+    <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M13 17.5c-2-2.5-4.5-5-7-7C9 4.5 14.8 2 21 3c1 6.2-1.5 12-7.5 15.1zM6.5 10l-3.6 1.7L2 15.5h5M13.8 17l-1.5 4.1-4 .9v-5M6.9 18.3l-3.2 3.2M4 17.4l-1.3 1.3"/><circle cx="15.6" cy="8.6" r="2.2"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.2 4.9 13c-4.6-4.6 2.5-11.5 7.1-5.4C16.6 1.5 23.7 8.4 19.1 13z"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8.5 13h7M8.5 16h7"/></symbol>
+  </svg>
+
   <main class="workspace">
     <header class="demo-header">
       <div class="demo-title"><img class="project-mark" src="assets/handshake_icon_logo1.png" alt="" width="48" height="48"><div><p class="eyebrow"><img class="challenge-wordmark" src="assets/handshake_logo1.png" alt="Handshake"> <span>Feature challenge</span></p><h1>Landscape job discovery</h1></div></div>
@@ -22,7 +42,7 @@
     <div class="stage" id="stage" data-mode="auto">
       <section class="app" id="app" data-layout="landscape" aria-label="Handshake landscape job-search concept prototype">
         <header class="app-header">
-          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open application navigation" aria-controls="portal-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open application navigation" aria-controls="portal-nav" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg></button>
           <div class="brand"><img class="app-wordmark" src="assets/handshake_logo2.png" alt="Handshake"></div>
           <span class="prototype-label">Prototype with made-up data</span>
           <button id="account-toggle" class="avatar account-toggle" type="button" aria-label="Open student account menu" aria-controls="account-menu" aria-expanded="false">JE</button>
@@ -54,23 +74,23 @@
           <button type="button" id="nav-backdrop" class="nav-backdrop" aria-label="Close application navigation" tabindex="-1" hidden></button>
           <nav id="portal-nav" class="portal-nav" aria-label="Application navigation">
             <div class="portal-nav-group">
-              <button type="button" class="portal-link" data-section="home"><span aria-hidden="true">⌂</span>Home</button>
-              <button type="button" class="portal-link active" data-section="jobs" aria-current="page"><span aria-hidden="true">▤</span>Jobs</button>
-              <button type="button" class="portal-link" data-section="career-center"><span aria-hidden="true">◇</span>Career center</button>
+              <button type="button" class="portal-link" data-section="home"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-compass"></use></svg>Home</button>
+              <button type="button" class="portal-link active" data-section="jobs" aria-current="page"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-building"></use></svg>Jobs</button>
+              <button type="button" class="portal-link" data-section="career-center"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-graduation"></use></svg>Career center</button>
             </div>
             <div class="portal-nav-group">
-              <button type="button" class="portal-link" data-section="inbox"><span aria-hidden="true">✉</span>Inbox</button>
-              <button type="button" class="portal-link" data-section="events"><span aria-hidden="true">▦</span>Events</button>
-              <button type="button" class="portal-link" data-section="people"><span aria-hidden="true">◎</span>People</button>
-              <button type="button" class="portal-link" data-section="employers"><span aria-hidden="true">▣</span>Employers</button>
-              <button type="button" class="portal-link" data-section="feed"><span aria-hidden="true">≋</span>Feed</button>
+              <button type="button" class="portal-link" data-section="inbox"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-envelope"></use></svg>Inbox</button>
+              <button type="button" class="portal-link" data-section="events"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>Events</button>
+              <button type="button" class="portal-link" data-section="people"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-people"></use></svg>People</button>
+              <button type="button" class="portal-link" data-section="employers"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-badge"></use></svg>Employers</button>
+              <button type="button" class="portal-link" data-section="feed"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-feed"></use></svg>Feed</button>
             </div>
             <div class="portal-nav-group">
-              <button type="button" class="portal-link" data-section="ai-skills-studio"><span aria-hidden="true">✦</span>AI Skills Studio</button>
-              <button type="button" class="portal-link" data-section="showcase"><span aria-hidden="true">◇</span>Showcase</button>
+              <button type="button" class="portal-link" data-section="ai-skills-studio"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-ladder"></use></svg>AI Skills Studio</button>
+              <button type="button" class="portal-link" data-section="showcase"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-rocket"></use></svg>Showcase</button>
             </div>
             <div class="portal-nav-group ai-nav-group">
-              <button type="button" class="portal-link" id="ai-work-toggle" data-section="ai-work" aria-expanded="true" aria-controls="ai-work-links"><span aria-hidden="true" class="ai-work-chevron">⌄</span>AI work</button>
+              <button type="button" class="portal-link" id="ai-work-toggle" data-section="ai-work" aria-expanded="true" aria-controls="ai-work-links"><svg class="ui-icon ai-work-chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>AI work</button>
               <div id="ai-work-links" class="portal-subnav">
                 <button type="button" class="portal-link" data-section="projects">Projects</button>
                 <button type="button" class="portal-link" data-section="payments">Payments</button>
@@ -81,14 +101,14 @@
           <div class="app-main">
           <div id="jobs-view" class="jobs-view">
         <nav class="app-nav" aria-label="Job navigation">
-          <button class="nav-button active" data-tab="jobs" aria-current="page"><span aria-hidden="true">⌕</span> Discover jobs</button>
-          <button class="nav-button" data-tab="saved"><span aria-hidden="true">♡</span> Saved <span id="saved-count" class="count">0</span></button>
+          <button class="nav-button active" data-tab="jobs" aria-current="page"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg> Discover jobs</button>
+          <button class="nav-button" data-tab="saved"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg> Saved <span id="saved-count" class="count">0</span></button>
         </nav>
         <div class="content" id="content">
           <section class="list-pane" id="list-pane" aria-label="Job results">
             <div class="list-heading">
               <h2 id="list-title">Find your next opportunity</h2>
-              <label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search jobs, companies, skills" autocomplete="off"></label>
+              <label class="search" for="search"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg><input id="search" type="search" placeholder="Search jobs, companies, skills" autocomplete="off"></label>
               <div class="filters" role="group" aria-label="Job type filters">
                 <button data-filter="all" aria-pressed="true">All</button>
                 <button data-filter="internship" aria-pressed="false">Internships</button>
@@ -100,7 +120,7 @@
             <div class="job-list" id="job-list"></div>
           </section>
           <section class="detail-pane" id="detail-pane" aria-label="Selected job" tabindex="-1">
-            <div class="back-bar"><button id="back-button" class="text-button">← Back to jobs</button></div>
+            <div class="back-bar"><button id="back-button" class="text-button"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-left"></use></svg> Back to jobs</button></div>
             <div id="job-detail" class="job-detail"></div>
           </section>
         </div>
@@ -113,7 +133,7 @@
     </div>
     <div class="demo-caption"><span id="preview-hint">Resize or rotate your device to switch layouts.</span><button id="reset-demo" class="text-button">Reset demo</button></div>
   </main>
-  <dialog id="apply-dialog" aria-labelledby="apply-title"><form method="dialog" class="dialog-body"><div class="dialog-icon" aria-hidden="true">↗</div><h2 id="apply-title">Mock application</h2><p id="apply-message"></p><p class="dialog-note">No documents are uploaded and nothing is sent to an employer.</p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="primary">Confirm demo application</button></div></form></dialog>
+  <dialog id="apply-dialog" aria-labelledby="apply-title"><form method="dialog" class="dialog-body"><div class="dialog-icon" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-file"></use></svg></div><h2 id="apply-title">Mock application</h2><p id="apply-message"></p><p class="dialog-note">No documents are uploaded and nothing is sent to an employer.</p><div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="primary">Confirm demo application</button></div></form></dialog>
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="model.js" defer></script>
   <script src="sections.js" defer></script>
