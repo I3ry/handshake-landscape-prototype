@@ -47,5 +47,43 @@
       {title:'Referral activity',meta:'0 real invitations',description:'This prototype does not generate live referral links or contact other people.'}]}
   };
   const navigationIds=['home','jobs','career-center','inbox','events','people','employers','feed','ai-skills-studio','showcase','ai-work','projects','payments','referrals'];
-  const api={pages,navigationIds};if(typeof module==='object'&&module.exports)module.exports=api;else root.CareerSections=api;
+  const accountIds=['profile','my-jobs','meetings','documents','career-interests','notification-preferences','school-connections','settings','support','help-center','terms-of-service','log-out'];
+  Object.assign(pages,{
+    profile:{title:'Profile',intro:'Your fictional student profile.',cards:[
+      {title:'Jordan Ellis',meta:'Computer science student',description:'Class of 2028 · Lakeside State University (fictional). Interested in software engineering, accessibility and data analytics.'},
+      {title:'Project experience',meta:'Student portfolio · Demo',description:'Built a sample campus event finder and a small study planning dashboard.',destination:'showcase',action:'Explore showcase'},
+      {title:'Career interests',meta:'Your preferences',description:'Explore career interests and adjust your fictional preferences.',destination:'career-interests',action:'Manage interests'}]},
+    'my-jobs':{title:'My jobs',intro:'Track your saved roles and demo applications.',cards:[]},
+    meetings:{title:'Meetings',intro:'Explore a sample career-center meeting.',cards:[
+      {title:'Resume review',meta:'Jan 19, 2027 · 2:00 PM · Virtual (fictional)',description:'Meet a fictional career advisor to review your resume and practice introducing your projects.',action:'RSVP (demo)',done:'Demo meeting confirmed'},
+      {title:'Career advising',meta:'Career center',description:'Browse sample career-center resources and appointment options.',destination:'career-center',action:'View career center'}]},
+    documents:{title:'Documents',intro:'Illustrative document records. No files are uploaded or stored.',cards:[
+      {title:'Jordan Ellis – Sample resume',meta:'Fictional resume · PDF example',description:'A mock resume record showing student projects and technical skills. There is no actual document attached.'},
+      {title:'Sample cover letter',meta:'Fictional cover letter · PDF example',description:'An example record for a student internship application. No personal data or files are collected.'}]},
+    'career-interests':{title:'Career interests',intro:'Select the interests you want to explore in this demo.',cards:[
+      {title:'Software engineering',meta:'Career area',description:'Build, test and maintain software systems.',action:'Add interest',done:'Interest selected'},
+      {title:'Data and analytics',meta:'Career area',description:'Investigate data, create dashboards and communicate insights.',action:'Add interest',done:'Interest selected'},
+      {title:'Product and design',meta:'Career area',description:'Improve user experiences through research and prototyping.',action:'Add interest',done:'Interest selected'}]},
+    'notification-preferences':{title:'Notification preferences',intro:'Toggle these sample preferences. No notifications are sent.',cards:[
+      {title:'Job recommendations',meta:'Demo preference',description:'Simulate receiving updates about new roles.',action:'Enable recommendations',done:'Recommendations enabled'},
+      {title:'Event reminders',meta:'Demo preference',description:'Simulate reminders for upcoming career events.',action:'Enable reminders',done:'Reminders enabled'},
+      {title:'Recruiter messages',meta:'Demo preference',description:'Simulate inbox notifications for messages.',action:'Enable message alerts',done:'Message alerts enabled'}]},
+    'school-connections':{title:'School connections',intro:'Your fictional university connection.',cards:[
+      {title:'Lakeside State University',meta:'Fictional institution · Connected',description:'Explore the career-center resources available to the demo student.',destination:'career-center',action:'Visit career center'}]},
+    settings:{title:'Settings',intro:'Demo controls for the prototype. No real account settings are changed.',cards:[
+      {title:'Profile preferences',meta:'Demo account',description:'See the fictional student information.',destination:'profile',action:'View profile'},
+      {title:'Notifications',meta:'Demo account',description:'Choose which sample updates to enable.',destination:'notification-preferences',action:'Manage notifications'},
+      {title:'Responsive display',meta:'Landscape feature',description:'The application follows your device orientation. Desktop users can also switch the preview orientation above.',destination:'jobs',action:'Try job discovery'}]},
+    support:{title:'Support',intro:'Get help with the prototype, not a real Handshake account.',cards:[
+      {title:'Using the prototype',meta:'Demo assistance',description:'Learn how to rotate the screen, find jobs, save roles and make a mock application.',destination:'help-center',action:'Open help center'}]},
+    'help-center':{title:'Help center',intro:'Answers about this independent feature prototype.',cards:[
+      {title:'How do I test landscape?',meta:'Orientation',description:'Rotate a phone or tablet with orientation lock disabled. On a desktop-sized screen, choose Portrait or Landscape from the preview controls.',destination:'jobs',action:'Try the landscape flow'},
+      {title:'What happens when I apply?',meta:'Demo data',description:'The application is recorded only in this browser session. No information is sent to an employer.',destination:'my-jobs',action:'View my jobs'}]},
+    'terms-of-service':{title:'Terms of Service',intro:'Prototype notice — not Handshake’s official terms.',cards:[
+      {title:'Independent challenge project',meta:'Informational only',description:'This prototype is a student feature demonstration. It uses made-up data, does not connect to Handshake, and is not an official service. No agreement is required.'}]},
+    'log-out':{title:'Log out',intro:'You have opened the demo sign-out screen.',cards:[
+      {title:'Demo session',meta:'No real account is signed in',description:'You can return to the prototype. This screen does not sign you out of any real service or delete your demo activity.',destination:'home',action:'Return to demo'}]}
+  });
+  const sectionIds=[...navigationIds,...accountIds];
+  const api={pages,navigationIds,accountIds,sectionIds};if(typeof module==='object'&&module.exports)module.exports=api;else root.CareerSections=api;
 })(typeof globalThis==='object'?globalThis:this);

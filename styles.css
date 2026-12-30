@@ -124,3 +124,25 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,.job-card:has(
 .home-stat span{font-size:12px;color:var(--muted);font-weight:650}
 @media(max-width:700px) and (orientation:portrait),(max-height:560px) and (orientation:landscape){.section-view{padding:16px 15px 22px}.section-title{font-size:24px}.section-page-heading{margin-bottom:13px}.context-grid{gap:9px}.context-card{padding:12px}.app[data-nav-mode=drawer] .app-header{gap:7px}.menu-toggle{width:30px;height:30px}}
 @media(max-width:380px) and (orientation:portrait){.app[data-layout=portrait] .prototype-label{font-size:8px;padding:5px}.app[data-layout=portrait] .app-wordmark{width:91px}.app[data-layout=portrait] .app-header{padding:9px;gap:6px}.avatar{width:25px;height:25px}.menu-toggle{width:28px;height:28px}}
+
+/* Account navigation uses a branded, independently designed scrollable panel. */
+.app{container-type:size}
+.app-header{position:relative;z-index:9}
+.account-toggle{border:2px solid transparent;padding:0;cursor:pointer;transition:box-shadow .15s ease}
+.account-toggle:hover,.account-toggle[aria-expanded=true]{box-shadow:0 0 0 3px #ffffff50}
+.account-menu{position:absolute;top:calc(100% + 5px);right:12px;width:min(290px,calc(100% - 16px));max-height:min(470px,calc(100dvh - 90px));max-height:min(470px,calc(100cqh - 75px));overflow:auto;overscroll-behavior:contain;border:1px solid #c9dacf;border-radius:14px;padding:9px;background:#fcfef9;color:var(--ink);box-shadow:0 12px 30px #05232638;scrollbar-width:thin;scrollbar-color:#b8c8b5 transparent}
+.account-menu-heading{display:flex;align-items:center;gap:10px;padding:10px;border-radius:9px;background:#eef5dc;margin-bottom:6px}
+.account-initials{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:50%;background:var(--teal);color:var(--lime);font-size:12px;font-weight:800}
+.account-menu-heading strong,.account-menu-heading small{display:block}
+.account-menu-heading strong{font-size:14px;line-height:1.4}
+.account-menu-heading small{font-size:11px;color:var(--muted)}
+.account-group{display:grid;gap:2px;padding:5px 0;border-bottom:1px solid #dce6d5}
+.account-group:last-child{border:0;padding-bottom:0}
+.account-group button{width:100%;min-height:34px;text-align:left;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--teal);font-size:13px;font-weight:620;padding:7px 11px;line-height:1.2}
+.account-group button:hover{background:#e9f2dc}
+.account-group button[aria-current=page]{background:var(--teal);color:var(--lime)}
+.account-job{display:block;width:100%;text-align:left;background:#f3f7eb;border:1px solid #d4e2cc;border-radius:8px;padding:11px;font-size:13px;line-height:1.4;font-weight:650}
+.account-job:hover{background:#e9f3d1}
+.account-browse{margin-top:14px}
+@media(max-width:700px) and (orientation:portrait){.account-menu{right:8px;width:min(310px,calc(100% - 16px))}.account-group button{min-height:42px;padding:10px 11px;font-size:14px}}
+@media(max-height:560px) and (orientation:landscape){.account-menu{max-height:calc(100cqh - 61px);right:8px}.account-group button{min-height:32px}.account-menu-heading{padding:7px}}

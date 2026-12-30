@@ -17,8 +17,9 @@ No install or API key is required. Open `index.html` in a browser, or run `node 
 3. Save a role, open Saved, and switch orientations again. The app preserves the selected role and search state when changing orientation.
 4. Open a job and use **Apply (demo)**, then confirm. The confirmation changes local UI state only.
 5. Use the app navigation rail in large landscape previews, or open the navigation drawer in portrait and compact landscape. Other requested student tabs include Home, Career center, Inbox, Events, People, Employers, Feed, AI Skills Studio, Showcase, and AI work (Projects, Payments, Referrals). These are lightweight fictional context screens rather than implementations of the real services. Returning to Jobs preserves its prior search and selection.
+6. Select the **JE** student avatar to open the account menu. Profile, My jobs, Meetings, Documents, Career interests, Notification preferences, School connections, Settings, Support, Help center, Terms of Service and Log out all open a demo page. **My jobs** uses the current session's saved and applied job IDs. Account preferences are reversible local mock actions; documents, support, terms and log out do not access any real service or account.
 
-Run `node --test model.test.js sections.test.js` for the eleven model and navigation-content tests.
+Run `node --test model.test.js sections.test.js` for the thirteen model and navigation-content tests.
 
 ## Implementation decision
 

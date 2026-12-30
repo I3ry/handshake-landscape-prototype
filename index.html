@@ -25,7 +25,30 @@
           <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open application navigation" aria-controls="portal-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button>
           <div class="brand"><img class="app-wordmark" src="assets/handshake_logo2.png" alt="Handshake"></div>
           <span class="prototype-label">Prototype with made-up data</span>
-          <span class="avatar" aria-label="Demo student: Jordan Ellis">JE</span>
+          <button id="account-toggle" class="avatar account-toggle" type="button" aria-label="Open student account menu" aria-controls="account-menu" aria-expanded="false">JE</button>
+          <div id="account-menu" class="account-menu" aria-label="Student account navigation" hidden>
+            <div class="account-menu-heading"><span class="account-initials" aria-hidden="true">JE</span><div><strong>Jordan Ellis</strong><small>Fictional student</small></div></div>
+            <nav aria-label="Account pages" class="account-menu-links">
+              <div class="account-group">
+                <button type="button" data-account="profile">Profile</button>
+                <button type="button" data-account="my-jobs">My jobs</button>
+                <button type="button" data-account="meetings">Meetings</button>
+                <button type="button" data-account="documents">Documents</button>
+                <button type="button" data-account="career-interests">Career interests</button>
+              </div>
+              <div class="account-group">
+                <button type="button" data-account="notification-preferences">Notification preferences</button>
+                <button type="button" data-account="school-connections">School connections</button>
+                <button type="button" data-account="settings">Settings</button>
+              </div>
+              <div class="account-group">
+                <button type="button" data-account="support">Support</button>
+                <button type="button" data-account="help-center">Help center</button>
+                <button type="button" data-account="terms-of-service">Terms of Service</button>
+                <button type="button" data-account="log-out">Log out</button>
+              </div>
+            </nav>
+          </div>
         </header>
         <div class="app-shell">
           <button type="button" id="nav-backdrop" class="nav-backdrop" aria-label="Close application navigation" tabindex="-1" hidden></button>

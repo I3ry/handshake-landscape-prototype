@@ -1,11 +1,11 @@
 (() => {
   'use strict';
-  const {filteredJobs,resolveSelection,resolveLayout} = window.CareerModel;
-  const {pages,navigationIds} = window.CareerSections;
+  const {jobs:allJobs,filteredJobs,resolveSelection,resolveLayout} = window.CareerModel;
+  const {pages,sectionIds} = window.CareerSections;
   const $ = id => document.getElementById(id);
   const app=$('app'), stage=$('stage'), list=$('job-list'), pane=$('detail-pane'), detail=$('job-detail'), search=$('search');
   const dialog=$('apply-dialog');
-  const state={query:'',filter:'all',tab:'jobs',saved:[],applied:[],selectedId:'j1',screen:'list',preview:'auto',layout:'landscape',section:'jobs',navOpen:false,aiExpanded:true,pageActions:{}};
+  const state={query:'',filter:'all',tab:'jobs',saved:[],applied:[],selectedId:'j1',screen:'list',preview:'auto',layout:'landscape',section:'jobs',navOpen:false,accountOpen:false,aiExpanded:true,pageActions:{}};
   let toastTimer, applicationId=null;
   const compact=window.matchMedia('(max-width:700px) and (orientation:portrait), (max-height:560px) and (orientation:landscape)');
   const create = (tag, className, content) => { const el=document.createElement(tag); if(className) el.className=className; if(content!==undefined) el.textContent=content; return el; };
@@ -29,21 +29,44 @@
       button.classList.toggle('active',active);
       if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
     });
+    document.querySelectorAll('[data-account]').forEach(button=>{
+      const active=button.dataset.account===state.section;
+      if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+    });
+    $('account-menu').hidden=!state.accountOpen;
+    $('account-toggle').setAttribute('aria-expanded',String(state.accountOpen));
+    $('account-toggle').setAttribute('aria-label',state.accountOpen?'Close student account menu':'Open student account menu');
     $('jobs-view').hidden=state.section!=='jobs';
     $('section-view').hidden=state.section==='jobs';
   }
   function setDrawer(open,restoreFocus=false){
-    state.navOpen=open;updateNavigation();
+    state.navOpen=open;if(open)state.accountOpen=false;updateNavigation();
     if(open){const current=$('portal-nav').querySelector('[aria-current="page"]');(current||$('portal-nav').querySelector('button'))?.focus({preventScroll:true});}
     else if(restoreFocus)$('menu-toggle').focus({preventScroll:true});
   }
+  function setAccount(open,restoreFocus=false){
+    state.accountOpen=open;if(open)state.navOpen=false;updateNavigation();
+    if(open){const current=$('account-menu').querySelector('[aria-current="page"]');(current||$('account-menu').querySelector('button'))?.focus({preventScroll:true});}
+    else if(restoreFocus)$('account-toggle').focus({preventScroll:true});
+  }
   function showSection(id){
-    if(!navigationIds.includes(id))return;
-    const moveFocus=state.navOpen||$('section-view').contains(document.activeElement);state.section=id;state.navOpen=false;
+    if(!sectionIds.includes(id))return;
+    const moveFocus=state.navOpen||state.accountOpen||$('section-view').contains(document.activeElement);state.section=id;state.navOpen=false;state.accountOpen=false;
     if(['projects','payments','referrals'].includes(id))state.aiExpanded=true;
     if(id!=='jobs')renderSection();
     layout();
     if(moveFocus){const target=id==='jobs'?(state.layout==='portrait'&&state.screen==='detail'?pane:$('list-title')):$('section-title');if(target){target.tabIndex=-1;target.focus({preventScroll:true});}}
+  }
+  function renderMyJobs(view){
+    const grid=create('div','context-grid');
+    for(const [label,ids,emptyMessage] of [['Saved jobs',state.saved,'Save a role from Jobs to see it here.'],['Demo applications',state.applied,'Submit a mock application to track it here.']]){
+      const group=create('article','context-card my-jobs-group');group.append(create('h3','',`${label} (${ids.length})`));
+      if(!ids.length)group.append(create('p','context-description',emptyMessage));
+      else for(const id of ids){const job=allJobs.find(item=>item.id===id);if(!job)continue;const row=create('button','account-job',`${job.name} · ${job.company}`);row.type='button';row.addEventListener('click',()=>{state.query='';state.filter='all';state.tab='jobs';search.value='';showSection('jobs');selectJob(id);});group.append(row);}
+      grid.append(group);
+    }
+    view.append(grid);
+    const browse=create('button','primary account-browse','Browse jobs');browse.type='button';browse.addEventListener('click',()=>showSection('jobs'));view.append(browse);
   }
   function renderSection(preserveScroll=false){
     const view=$('section-view'),page=pages[state.section];if(!page)return;
@@ -51,6 +74,7 @@
     view.replaceChildren();
     const heading=create('h2','section-title',page.title);heading.id='section-title';heading.tabIndex=-1;
     const head=create('div','section-page-heading');head.append(heading,create('p','section-intro',page.intro));view.append(head);
+    if(state.section==='my-jobs'){renderMyJobs(view);view.scrollTop=preserveScroll?scrollTop:0;return;}
     if(state.section==='home'){
       const stats=create('div','home-stats');
       [['Saved jobs',state.saved.length],['Demo applications',state.applied.length]].forEach(([label,count])=>{const stat=create('div','home-stat');stat.append(create('strong','',String(count)),create('span','',label));stats.append(stat);});
@@ -115,12 +139,15 @@
   document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{state.tab=btn.dataset.tab;state.query='';state.filter='all';state.screen='list';search.value='';list.scrollTop=0;render();}));
   document.querySelectorAll('[data-preview]').forEach(btn=>btn.addEventListener('click',()=>{state.preview=btn.dataset.preview;layout();}));
   document.querySelectorAll('[data-section]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.section==='ai-work')state.aiExpanded=!state.aiExpanded;showSection(btn.dataset.section);}));
+  document.querySelectorAll('[data-account]').forEach(btn=>btn.addEventListener('click',()=>showSection(btn.dataset.account)));
+  $('account-toggle').addEventListener('click',()=>setAccount(!state.accountOpen,true));
+  document.addEventListener('click',event=>{if(state.accountOpen&&!$('account-menu').contains(event.target)&&!$('account-toggle').contains(event.target))setAccount(false);});
   $('menu-toggle').addEventListener('click',()=>setDrawer(!state.navOpen,true));
   $('nav-backdrop').addEventListener('click',()=>setDrawer(false,true));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&state.navOpen)setDrawer(false,true);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(state.accountOpen)setAccount(false,true);else if(state.navOpen)setDrawer(false,true);}});
   $('back-button').addEventListener('click',()=>{state.screen='list';layout();list.querySelector(`[data-job-id="${state.selectedId}"]`)?.focus({preventScroll:true});});
   window.addEventListener('resize',layout);compact.addEventListener('change',layout);
   dialog.addEventListener('close',()=>{if(dialog.returnValue==='confirm'&&applicationId){if(!state.applied.includes(applicationId))state.applied.push(applicationId);notify('Demo application submitted. No real data was sent.');render();}applicationId=null;});
-  $('reset-demo').addEventListener('click',()=>{Object.assign(state,{query:'',filter:'all',tab:'jobs',saved:[],applied:[],selectedId:'j1',screen:'list',preview:'auto',section:'jobs',navOpen:false,aiExpanded:true,pageActions:{}});search.value='';list.scrollTop=0;pane.scrollTop=0;render();notify('Demo reset.');});
+  $('reset-demo').addEventListener('click',()=>{Object.assign(state,{query:'',filter:'all',tab:'jobs',saved:[],applied:[],selectedId:'j1',screen:'list',preview:'auto',section:'jobs',navOpen:false,accountOpen:false,aiExpanded:true,pageActions:{}});search.value='';list.scrollTop=0;pane.scrollTop=0;render();notify('Demo reset.');});
   render();
 })();
