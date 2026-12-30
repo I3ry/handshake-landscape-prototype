@@ -1,6 +1,6 @@
 # Landscape job discovery — Handshake feature challenge
 
-An independent, student-facing prototype exploring how the Handshake mobile job-search experience could adapt to landscape orientation. **Career Compass** is an original concept interface, not an official Handshake client. Every listing and demo identity is fictional. The app never connects to Handshake or submits real applications.
+An independent, student-facing prototype exploring how the Handshake mobile job-search experience could adapt to landscape orientation. This is an original concept interface, not an official Handshake client. The student-supplied Handshake wordmarks and icons are used solely to identify the feature challenge; the app displays a prototype label throughout. Every listing and demo identity is fictional. The app never connects to Handshake or submits real applications.
 
 **Live prototype:** [handshake-landscape-prototype.vercel.app](https://handshake-landscape-prototype.vercel.app/)
 

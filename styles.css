@@ -4,3 +4,70 @@
 @media(max-width:700px) and (orientation:portrait),(max-height:560px) and (orientation:landscape){.workspace{padding:0;max-width:none}.demo-header,.demo-caption{display:none}.stage{background:white;border-radius:0;padding:0;min-height:0;display:block}.stage .app,.stage[data-mode=portrait] .app,.stage[data-mode=landscape] .app{max-width:none;width:100%;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}.app-header{padding:9px 12px}.app-nav{padding:0 12px;gap:15px}.nav-button{padding:7px 0 6px}.list-heading{padding:9px 8px 5px}.list-heading h2{font-size:16px;margin-bottom:7px}.search{padding:6px 7px}.filters{margin-top:6px;gap:4px}.results-meta{margin-top:7px}.job-list{gap:5px;padding:0 6px 6px}.job-card{padding:8px 6px;gap:6px}.job-detail{padding:13px 15px}.company-row{margin-bottom:10px}.company-row .company-icon{height:38px;width:38px}.detail-title{font-size:23px}.app-footer{padding:6px 9px}.detail-actions{margin:10px 0 13px}.detail-tags{margin:9px 0}.facts{margin-bottom:12px}.app[data-layout=portrait] .list-heading h2{font-size:22px}.app[data-layout=portrait] .search{padding:12px}.app[data-layout=portrait] .filters button{font-size:12px;padding:7px 11px}.app[data-layout=portrait] .job-card{grid-template-columns:40px minmax(0,1fr) 34px}.app[data-layout=portrait] .job-card .company-icon{width:40px;height:40px}.app[data-layout=portrait] .job-name{font-size:15px}.app[data-layout=portrait] .card-meta,.app[data-layout=portrait] .company-name{font-size:12px}.app[data-layout=portrait] .save-button{width:34px;height:34px}.app[data-layout=portrait] .job-list{padding:0 12px}.app[data-layout=portrait] .job-detail .detail-title{font-size:27px}}
 @media(max-height:440px) and (orientation:landscape){.app-header{padding:5px 10px}.app-header .brand-mark,.avatar{width:24px;height:24px}.app-header .prototype-label{padding:3px 7px}.nav-button{padding:5px 0 4px}.list-heading h2{font-size:14px}.list-heading{padding-top:7px}.list-pane{width:43%}.app-footer{padding:4px 10px}.detail-title{font-size:21px}.job-detail{padding:10px 14px}.job-card .company-icon{display:none}.job-card{grid-template-columns:minmax(0,1fr) 29px}.company-row .company-icon{width:34px;height:34px}.company-row{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Brand palette, sampled directly from the supplied artwork. The layout and
+   job-discovery interactions remain independent concept designs. */
+:root {
+  --ink:#052326;
+  --teal:#053135;
+  --lime:#d3fb52;
+  --muted:#48656a;
+  --line:#dce6e2;
+  --surface:#fff;
+  --accent:#eefabc;
+  color:var(--ink);
+  background:#f4f6f1;
+}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible,.job-card:has(.job-open:focus-visible){outline:3px solid #557f17;outline-offset:3px}
+.demo-title{gap:16px}
+.project-mark{display:block;object-fit:contain;background:transparent;width:48px;height:48px;border-radius:12px;flex:none}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--muted);letter-spacing:.06em;margin:0 0 5px;font-size:10px;line-height:1.1}
+.challenge-wordmark{width:81px;height:auto;display:block;flex:none}
+.preview-controls{border-color:#d0dfd8;box-shadow:0 2px 5px #0523260a}
+.preview-controls button[aria-pressed=true]{background:var(--teal);color:var(--lime)}
+.stage{background:linear-gradient(125deg,#e1eae3,#edf0db)}
+.app{border-color:#c9d8d2;box-shadow:0 18px 40px #05232619}
+.app-header{background:var(--teal);border-bottom:0;min-height:58px}
+.brand{flex:1;min-width:0}
+.app-wordmark{display:block;width:123px;height:auto;max-width:100%;object-fit:contain}
+.prototype-label{color:var(--lime);background:#19494a;border:1px solid #3d6262;padding:6px 10px;white-space:nowrap}
+.avatar{background:var(--lime);color:var(--teal)}
+.app-nav{background:#fff;border-color:var(--line)}
+.nav-button{color:var(--muted)}
+.nav-button.active{color:var(--teal);border-bottom-color:var(--lime)}
+.count{background:#edf0e8;color:var(--teal)}
+.content,.list-pane{background:#f6f8f4}
+.list-pane{border-color:var(--line)}
+.search{border-color:#cddbd5}
+.search span{color:var(--muted)}
+.search:focus-within{box-shadow:0 0 0 2px var(--lime);border-color:var(--teal)}
+.filters button{border-color:#d6e1da;color:var(--teal)}
+.filters button[aria-pressed=true]{background:var(--lime);border-color:#9bcf3e;color:var(--ink)}
+.job-card{border-color:#dce6df}
+.job-card:hover{border-color:#78988a}
+.job-card.selected{border-color:#62907b;background:#fdfff7;box-shadow:inset 4px 0 var(--lime)}
+.pill{background:#e8eee7;color:#2f5958}
+.save-button{color:#315957;border-color:#d0ded6}
+.save-button[aria-pressed=true],.secondary[aria-pressed=true]{background:var(--accent);color:var(--teal);border-color:#b4d86d}
+.primary{background:var(--lime);color:var(--ink);border-color:#a5d740}
+.primary:hover{background:#c1ea41}
+.secondary{border-color:#b7ccc3;color:var(--teal)}
+.facts{background:#f4f7ed;border-color:#e0e8d9}
+.fact span{color:var(--muted)}
+.detail-section p,.detail-section li{color:var(--muted)}
+.app-footer{background:#f1f5eb;color:var(--muted)}
+.status-dot{background:#83ac24}
+.demo-caption{color:var(--muted)}
+.empty,.dialog-body p{color:var(--muted)}
+.empty-symbol,.dialog-icon{background:var(--accent);color:var(--teal)}
+.dialog-note{background:#f0f5eb}
+.toast{background:var(--teal);color:var(--lime)}
+.app[data-layout=portrait] .app-header{min-height:52px;padding:12px 13px}
+.app[data-layout=portrait] .app-wordmark{width:104px}
+.app[data-layout=portrait] .prototype-label{white-space:normal;line-height:1.2;text-align:center}
+@media(max-width:700px) and (orientation:portrait),(max-height:560px) and (orientation:landscape){
+  .app-header{min-height:43px}
+  .app-wordmark{width:108px}
+  .prototype-label{font-size:10px}
+}
+@media(max-height:440px) and (orientation:landscape){.app-header{min-height:34px}.app-wordmark{width:96px}.prototype-label{font-size:9px}}
