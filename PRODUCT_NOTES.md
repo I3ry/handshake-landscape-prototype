@@ -14,7 +14,7 @@ Official source: [About Handshake Mobile for iOS and Android](https://support.jo
 
 ## 2. Problem statement (draft)
 
-When I use Handshake on a mobile device positioned in landscape orientation, the mobile app's portrait-only layout makes browsing and evaluating jobs less convenient. I want to explore a responsive job-discovery experience that preserves my search context and takes advantage of the wider screen, without removing the familiar portrait flow.
+When I use Handshake on an iOS device positioned in landscape orientation, likely my iPad, the app remained in portrait in my observed session, making browsing and evaluating jobs less convenient. I want to explore a responsive job-discovery experience that preserves my search context and takes advantage of the wider screen, without removing the familiar portrait flow. The exact device and OS/app versions still need confirmation before submission.
 
 ## 3. Why this feature
 

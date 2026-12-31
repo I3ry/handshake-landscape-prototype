@@ -1,5 +1,9 @@
 # Landscape job discovery — Handshake feature challenge
 
+## Native mobile implementations
+
+The challenge originated from my observation on an iOS device, likely an iPad. In addition to the browser-accessible prototype, the repository contains an iPhone/iPad **Swift + SwiftUI** Xcode project and an Android **Kotlin + Jetpack Compose** project. Both reuse the fictional job dataset and show a single pane in portrait or a list/detail split in sufficiently wide landscape windows. See [native setup, architecture, and verification](native/README.md). The public web demo remains the submission URL.
+
 An independent, student-facing prototype exploring how the Handshake mobile job-search experience could adapt to landscape orientation. This is an original concept interface, not an official Handshake client. The student-supplied Handshake wordmarks and icons are used solely to identify the feature challenge; the app displays a prototype label throughout. Every listing and demo identity is fictional. The app never connects to Handshake or submits real applications.
 
 **Live prototype:** [handshake-landscape-prototype.vercel.app](https://handshake-landscape-prototype.vercel.app/)

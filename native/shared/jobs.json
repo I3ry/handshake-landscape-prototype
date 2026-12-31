@@ -1,0 +1,176 @@
+[
+  {
+    "id": "j1",
+    "name": "Software Engineering Intern",
+    "company": "Northwind Labs",
+    "initials": "NL",
+    "color": "#dce8fe",
+    "text": "#345e9f",
+    "location": "Chicago, IL",
+    "mode": "Hybrid",
+    "type": "Internship",
+    "pay": "$28–34/hr",
+    "duration": "June–August 2027",
+    "deadline": "January 30, 2027",
+    "skills": [
+      "JavaScript",
+      "Python",
+      "REST APIs"
+    ],
+    "about": "Help a small engineering team build dependable internal tools. You will partner with a mentor, ship a focused feature, and learn how to turn student-centered ideas into accessible software.",
+    "tasks": [
+      "Implement and test a small full-stack feature.",
+      "Collaborate with design and engineering partners.",
+      "Document your approach and present your results."
+    ],
+    "role": "Engineering",
+    "posted": "3 days ago",
+    "collection": true,
+    "postedDays": 3
+  },
+  {
+    "id": "j2",
+    "name": "Data Analytics Intern",
+    "company": "Juniper Metrics",
+    "initials": "JM",
+    "color": "#e8e1fa",
+    "text": "#7257a0",
+    "location": "Charlotte, NC",
+    "mode": "On-site",
+    "type": "Internship",
+    "pay": "$24–30/hr",
+    "duration": "May–August 2027",
+    "deadline": "February 12, 2027",
+    "skills": [
+      "SQL",
+      "Excel",
+      "Python"
+    ],
+    "about": "Turn fictional customer and product datasets into clearer dashboards. Learn how to validate metrics and communicate insights to a cross-functional team.",
+    "tasks": [
+      "Clean and validate sample datasets.",
+      "Build a recurring dashboard with documented metrics.",
+      "Present insights and recommendations to your mentor."
+    ],
+    "role": "Data & analytics",
+    "posted": "1 week ago",
+    "collection": true,
+    "postedDays": 7
+  },
+  {
+    "id": "j3",
+    "name": "Product Design Intern",
+    "company": "Fieldstone Studio",
+    "initials": "FS",
+    "color": "#fae9dd",
+    "text": "#9b6040",
+    "location": "Remote",
+    "mode": "Remote",
+    "type": "Internship",
+    "pay": "$22–27/hr",
+    "duration": "June–August 2027",
+    "deadline": "February 18, 2027",
+    "skills": [
+      "Figma",
+      "Prototyping",
+      "Research"
+    ],
+    "about": "Support a design team studying how students discover opportunities. Build and validate lightweight prototypes and share what you learn from usability sessions.",
+    "tasks": [
+      "Create interactive prototypes.",
+      "Plan and summarize usability tests.",
+      "Work with engineering to refine responsive behavior."
+    ],
+    "role": "Design",
+    "posted": "2 days ago",
+    "collection": false,
+    "postedDays": 2
+  },
+  {
+    "id": "j4",
+    "name": "Junior Backend Engineer",
+    "company": "Harborlight Systems",
+    "initials": "HS",
+    "color": "#d9ede8",
+    "text": "#387968",
+    "location": "Raleigh, NC",
+    "mode": "Hybrid",
+    "type": "Full-time",
+    "pay": "$72–85k/yr",
+    "duration": "Full-time",
+    "deadline": "March 5, 2027",
+    "skills": [
+      "Python",
+      "Databases",
+      "APIs"
+    ],
+    "about": "Join an engineering team supporting services that help small organizations operate securely. Develop APIs, improve data quality, and create reliable tests.",
+    "tasks": [
+      "Build and maintain REST endpoints.",
+      "Add automated tests for data integrity.",
+      "Review and document service changes."
+    ],
+    "role": "Engineering",
+    "posted": "Today",
+    "collection": true,
+    "postedDays": 0
+  },
+  {
+    "id": "j5",
+    "name": "Business Intelligence Intern",
+    "company": "Orchard Insights",
+    "initials": "OI",
+    "color": "#f6edcc",
+    "text": "#8b731e",
+    "location": "Atlanta, GA",
+    "mode": "Hybrid",
+    "type": "Internship",
+    "pay": "$25–31/hr",
+    "duration": "June–August 2027",
+    "deadline": "February 28, 2027",
+    "skills": [
+      "SQL",
+      "Tableau",
+      "Excel"
+    ],
+    "about": "Help a fictional operations team understand performance through clean, useful reporting. Collaborate on a dashboard and validate your findings against the source data.",
+    "tasks": [
+      "Design a consistent reporting dataset.",
+      "Create and test dashboard calculations.",
+      "Share findings in a weekly team review."
+    ],
+    "role": "Data & analytics",
+    "posted": "4 days ago",
+    "collection": false,
+    "postedDays": 4
+  },
+  {
+    "id": "j6",
+    "name": "Associate QA Engineer",
+    "company": "Pinecrest Digital",
+    "initials": "PD",
+    "color": "#e3e8f4",
+    "text": "#4c5f92",
+    "location": "Remote",
+    "mode": "Remote",
+    "type": "Full-time",
+    "pay": "$62–74k/yr",
+    "duration": "Full-time",
+    "deadline": "March 12, 2027",
+    "skills": [
+      "Testing",
+      "JavaScript",
+      "Accessibility"
+    ],
+    "about": "Help improve software quality across responsive web experiences. Learn to write useful regression tests and report reproducible issues.",
+    "tasks": [
+      "Test common user flows across screen sizes.",
+      "Write reproducible bug reports.",
+      "Build automated smoke tests for core features."
+    ],
+    "role": "Quality assurance",
+    "posted": "Yesterday",
+    "collection": false,
+    "postedDays": 1
+  }
+]
