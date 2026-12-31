@@ -118,7 +118,7 @@
     const card=create('article','job-card'+(job.id===state.selectedId?' selected':''));
     const open=create('button','job-open');open.type='button';open.setAttribute('aria-label',`View ${job.name} at ${job.company}`);open.dataset.jobId=job.id;
     if(job.id===state.selectedId)open.setAttribute('aria-current','true');
-    open.append(create('span','company-name',job.company),create('span','job-name',job.name),create('span','card-meta',`${job.pay} · ${job.type} · ${job.duration}`),create('span','card-meta',`${job.location} · ${job.mode} · ${job.posted}`));
+    open.append(create('span','company-name',job.company),create('span','job-name',job.name),create('span','card-meta',[job.pay,job.type,job.duration!==job.type?job.duration:null].filter(Boolean).join(' · ')),create('span','card-meta',[job.location,job.mode!==job.location?job.mode:null,job.posted].filter(Boolean).join(' · ')));
     if(job.collection)open.append(create('span','pill','School collection'));
     open.addEventListener('click',()=>selectJob(job.id));
     const saved=state.saved.includes(job.id),btn=create('button','save-button');btn.append(uiIcon('bookmark'));btn.type='button';btn.setAttribute('aria-pressed',String(saved));btn.setAttribute('aria-label',`${saved?'Unsave':'Save'} ${job.name}`);btn.dataset.saveId=job.id;btn.addEventListener('click',()=>save(job.id));

@@ -171,6 +171,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,.job-card:has(
 .mobile-nav button{border:1px solid transparent;background:transparent;border-radius:8px;padding:5px 2px;min-height:39px;font-size:9px;font-weight:720;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--teal);white-space:nowrap}
 .mobile-nav button.active{color:var(--lime);background:var(--teal)}
 .mobile-nav .ui-icon{width:20px;height:20px}
+.toast{pointer-events:none}
+body:has(.app[data-layout=portrait]) .toast{bottom:75px}
 .app[data-layout=portrait] .app-shell{flex-direction:column}
 .app[data-layout=portrait] .mobile-nav{order:2;flex-direction:row;justify-content:space-between;width:100%;padding:5px 7px max(5px,env(safe-area-inset-bottom));border-right:0;border-top:1px solid #d7e2d4}
 .app[data-layout=portrait] .mobile-nav button{flex:1;min-height:43px;font-size:10px}
