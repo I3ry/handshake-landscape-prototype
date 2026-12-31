@@ -263,3 +263,92 @@ body:has(.app[data-layout=portrait]) .toast{bottom:75px}
   .message-thread{max-height:170px}
 }
 @media(max-width:380px) and (orientation:portrait){.header-icon{width:25px;height:25px}.header-icon .ui-icon{width:15px;height:15px}.app[data-layout=portrait] .app-wordmark{width:80px}.app[data-layout=portrait] .app-header{gap:5px}}
+
+/* Light presentation palette inspired by the supplied reference.
+   Preserve the prototype's own components, layout, and supplied branding. */
+:root {
+  --ink: #151515;
+  --muted: #595959;
+  --teal: #082023;
+  --lime: #d3fb52;
+  --surface: #ffffff;
+  --surface-subtle: #fafafa;
+  --surface-hover: #f3f3f3;
+  --surface-selected: #e9e9e9;
+  --line: #dedede;
+  --border-strong: #b8b8b8;
+  --accent: #d5e0fa;
+  --focus: #2458b5;
+  --success: #39762d;
+  color: var(--ink);
+  background: #f5f5f5;
+}
+/* The outer orientation controls and the app share neutral surfaces. */
+.stage{background:#eeeeee}
+.app{border-color:var(--line);box-shadow:0 18px 40px #15151514}
+.eyebrow,.demo-caption{color:var(--muted)}
+.preview-controls{background:var(--surface);border-color:var(--line);box-shadow:0 2px 5px #1515150a}
+.preview-controls button[aria-pressed=true]{background:var(--teal);color:white}
+.app-header{background:var(--surface);border-bottom:1px solid var(--line)}
+.prototype-label{background:var(--surface-subtle);color:var(--muted);border-color:var(--line)}
+.avatar,.account-initials{background:var(--surface-selected);color:var(--ink)}
+.account-toggle:hover,.account-toggle[aria-expanded=true]{box-shadow:0 0 0 2px var(--border-strong)}
+.header-icon,.menu-toggle{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.header-icon:hover,.menu-toggle:hover{background:var(--surface-hover)}
+.app-nav,.portal-nav,.app[data-nav-mode=drawer] .mobile-nav{background:var(--surface-subtle);border-color:var(--line)}
+.portal-nav-group,.portal-subnav,.app[data-layout=portrait] .mobile-nav{border-color:var(--line)}
+.portal-nav{scrollbar-color:#b5b5b5 transparent}
+.portal-link,.mobile-nav button{color:var(--ink)}
+.portal-link:hover,.mobile-nav button:hover{background:var(--surface-hover)}
+.portal-link.active,.mobile-nav button.active{background:var(--surface-selected);color:var(--ink);border-color:transparent}
+.portal-link>.ui-icon,.portal-link>span,.portal-link.active>.ui-icon,.portal-link.active>span{color:var(--ink)}
+.nav-backdrop{background:#15151566}
+.nav-button{color:var(--muted)}
+.nav-button.active{color:var(--ink);border-bottom-color:var(--ink)}
+.count{background:var(--surface-selected);color:var(--ink)}
+/* Results and details are predominantly white, with restrained selection cues. */
+.content,.list-pane,.detail-pane,.job-card{background:var(--surface)}
+.search,.filters button,.job-extra-filters select,.results-meta select,.activity-select,.filter-chip{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.search span,.search>.ui-icon{color:var(--muted)}
+.search:focus-within,.activity-search:focus-within{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus);outline:none}
+.filters button[aria-pressed=true],.filter-chip[aria-pressed=true],.category-tile[aria-pressed=true]{background:var(--surface-selected);border-color:var(--border-strong);color:var(--ink)}
+.job-card{border-color:var(--line)}
+.job-card:hover{border-color:var(--border-strong);background:var(--surface-subtle)}
+.job-card.selected{background:var(--surface-subtle);border-color:var(--border-strong);box-shadow:inset 4px 0 var(--teal)}
+.pill{background:var(--surface-hover);color:var(--ink)}
+.save-button,.secondary,.mini-icon{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.save-button:hover,.secondary:hover,.mini-icon:hover{background:var(--surface-hover)}
+.save-button[aria-pressed=true],.secondary[aria-pressed=true],.mini-icon[aria-pressed=true],.context-card button[aria-pressed=true]{background:var(--surface-selected);color:var(--ink);border-color:var(--border-strong)}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#173b3e;border-color:#173b3e}
+.text-button{color:var(--ink)}
+.facts{background:var(--surface-subtle);border-color:var(--line)}
+.fact span,.detail-location,.detail-section p,.detail-section li,.company-name,.card-meta{color:var(--muted)}
+.app-footer{background:var(--surface-subtle);color:var(--muted);border-color:var(--line)}
+.status-dot{background:var(--success)}
+/* Apply the same palette across the other navigation destinations and dialogs. */
+.section-view{background:var(--surface-subtle)}
+.context-card,.activity-detail,.mission-card,.feed-card,.activity-row,.category-tile,.activity-search,.message-form textarea,.feed-compose textarea,.feed-comment input{background:var(--surface);border-color:var(--line)}
+.context-meta,.category-tile .ui-icon{color:var(--muted)}
+.home-stat,.account-menu-heading{background:var(--accent);border-color:var(--line)}
+.home-stat strong{color:var(--ink)}
+.account-menu{background:var(--surface);border-color:var(--line);box-shadow:0 12px 30px #15151524;scrollbar-color:#b5b5b5 transparent}
+.account-group{border-color:var(--line)}
+.account-group button{color:var(--ink)}
+.account-group button:hover,.account-job:hover{background:var(--surface-hover)}
+.account-group button[aria-current=page]{background:var(--surface-selected);color:var(--ink)}
+.account-job{background:var(--surface-subtle);border-color:var(--line)}
+.activity-row.selected{background:var(--surface-selected);border-color:var(--border-strong)}
+.activity-row:hover{border-color:var(--border-strong)}
+.activity-avatar{background:var(--accent);color:var(--ink)}
+.mission-card .activity-avatar{background:var(--teal);color:var(--lime)}
+.activity-empty{background:var(--surface);border-color:var(--line)}
+.unread-dot{background:var(--focus)}
+.message-bubble{background:var(--surface-hover)}
+.message-bubble.outgoing{background:var(--accent)}
+.feed-compose,.dialog-note{background:var(--surface-subtle);border-color:var(--line)}
+.empty-symbol,.dialog-icon{background:var(--accent);color:var(--ink)}
+.toast{background:var(--teal);color:var(--surface)}
+dialog::backdrop{background:#15151580}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible,.job-card:has(.job-open:focus-visible),.activity-select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:700px) and (orientation:portrait),(max-height:560px) and (orientation:landscape){.stage{background:var(--surface)}}
