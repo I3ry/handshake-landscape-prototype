@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const files = {'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/model.js':'model.js','/sections.js':'sections.js','/app.js':'app.js', '/assets/handshake_logo1.png':'assets/handshake_logo1.png','/assets/handshake_logo2.png':'assets/handshake_logo2.png','/assets/handshake_icon_logo1.png':'assets/handshake_icon_logo1.png','/assets/handshake_icon_logo2.png':'assets/handshake_icon_logo2.png'};
+const files = {'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/model.js':'model.js','/sections.js':'sections.js','/app.js':'app.js','/activity.js':'activity.js','/activity-ui.js':'activity-ui.js', '/assets/handshake_logo1.png':'assets/handshake_logo1.png','/assets/handshake_logo2.png':'assets/handshake_logo2.png','/assets/handshake_icon_logo1.png':'assets/handshake_icon_logo1.png','/assets/handshake_icon_logo2.png':'assets/handshake_icon_logo2.png'};
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png'};
 http.createServer((req,res)=>{
   const name=files[new URL(req.url,'http://localhost').pathname];

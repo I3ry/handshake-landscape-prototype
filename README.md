@@ -19,7 +19,9 @@ No install or API key is required. Open `index.html` in a browser, or run `node 
 5. Use the app navigation rail in large landscape previews, or open the navigation drawer in portrait and compact landscape. Other requested student tabs include Home, Career center, Inbox, Events, People, Employers, Feed, AI Skills Studio, Showcase, and AI work (Projects, Payments, Referrals). These are lightweight fictional context screens rather than implementations of the real services. Returning to Jobs preserves its prior search and selection.
 6. Select the **JE** student avatar to open the account menu. Profile, My jobs, Meetings, Documents, Career interests, Notification preferences, School connections, Settings, Support, Help center, Terms of Service and Log out all open a demo page. **My jobs** uses the current session's saved and applied job IDs. Account preferences are reversible local mock actions; documents, support, terms and log out do not access any real service or account.
 
-Run `node --test model.test.js sections.test.js` for the fourteen model, navigation-content and icon-reference tests.
+7. The five primary mobile tabs remain available along the bottom in portrait and on a compact side strip in phone landscape. The reference recording informed data structures, not copied interface assets: Jobs has role/location/workplace and school-collection filters plus posting recency; Events has category, medium, date, host, search, bookmarks and simulated registration; Skills Studio has grouped topic missions and participant counts; Inbox has fictional contacts, a draft composer and conversation threads; Documents has file names, types, dates and visibility metadata; Feed has original sample posts, follow, like, bookmark and comment controls. Saved collects jobs, events and posts. Notifications and Resume optimizer are local illustrative screens.
+
+Run `node --test model.test.js sections.test.js activity.test.js` for the model, navigation-content, icon-reference and activity-data tests.
 
 ## Implementation decision
 
@@ -40,5 +42,6 @@ One AI output changed: the initial notion of merely rotating the same portrait p
 - Search is case-insensitive, matches all keywords, and uses a small static set. Loading/network errors do not occur in this local-data design; empty results and empty saved states are represented.
 - The interface intentionally remains visually distinct. Student job-search concepts are present without claiming a pixel-for-pixel product match.
 - Navigation uses original outline vector illustrations of standard icon concepts (compass, building, graduation cap, envelope, calendar, people, badge, feed, ladder, and rocket). These are not copied proprietary icon files.
+- The student-supplied December 30, 2026 mobile recording was reviewed to identify information types and navigation patterns. No actual accounts, personal names, messages, documents, job listings, screenshots, or posts from it were copied into the prototype. Event date filters use a fixed December 30, 2026 demo date so the results are reproducible. AI Work and some secondary pages did not finish loading in the reference and remain illustrative. Richer context screens are still simulated, not production implementations. Session edits remain in memory only.
 
 For a release checklist, a draft submission and usability verification, see `PRODUCT_NOTES.md`.

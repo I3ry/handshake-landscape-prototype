@@ -25,6 +25,9 @@
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
     <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
     <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.2 4.9 13c-4.6-4.6 2.5-11.5 7.1-5.4C16.6 1.5 23.7 8.4 19.1 13z"/></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12v17L12 16l-6 4.5z"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM9 20h6"/></symbol>
+    <symbol id="icon-ai-work" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="14" rx="2"/><path d="M3 21h18M8 9h5M10.5 6.5v5M14 14h2"/></symbol>
     <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="icon-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8.5 13h7M8.5 16h7"/></symbol>
@@ -45,16 +48,20 @@
           <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open application navigation" aria-controls="portal-nav" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg></button>
           <div class="brand"><img class="app-wordmark" src="assets/handshake_logo2.png" alt="Handshake"></div>
           <span class="prototype-label">Prototype with made-up data</span>
+          <button class="header-icon" type="button" data-account="notifications" aria-label="Notifications"><svg class="ui-icon" aria-hidden="true"><use href="#icon-bell"></use></svg></button>
           <button id="account-toggle" class="avatar account-toggle" type="button" aria-label="Open student account menu" aria-controls="account-menu" aria-expanded="false">JE</button>
           <div id="account-menu" class="account-menu" aria-label="Student account navigation" hidden>
             <div class="account-menu-heading"><span class="account-initials" aria-hidden="true">JE</span><div><strong>Jordan Ellis</strong><small>Fictional student</small></div></div>
             <nav aria-label="Account pages" class="account-menu-links">
               <div class="account-group">
                 <button type="button" data-account="profile">Profile</button>
+                <button type="button" data-account="notifications">Notifications</button>
+                <button type="button" data-account="saved">Saved</button>
                 <button type="button" data-account="my-jobs">My jobs</button>
                 <button type="button" data-account="meetings">Meetings</button>
                 <button type="button" data-account="documents">Documents</button>
                 <button type="button" data-account="career-interests">Career interests</button>
+                <button type="button" data-account="resume-optimizer">Resume optimizer</button>
               </div>
               <div class="account-group">
                 <button type="button" data-account="notification-preferences">Notification preferences</button>
@@ -98,11 +105,18 @@
               </div>
             </div>
           </nav>
+          <nav id="mobile-nav" class="mobile-nav" aria-label="Primary mobile navigation">
+            <button type="button" data-section="jobs"><svg class="ui-icon" aria-hidden="true"><use href="#icon-building"></use></svg>Jobs</button>
+            <button type="button" data-section="events"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>Events</button>
+            <button type="button" data-section="ai-skills-studio"><svg class="ui-icon" aria-hidden="true"><use href="#icon-ladder"></use></svg>AI skills</button>
+            <button type="button" data-section="ai-work"><svg class="ui-icon" aria-hidden="true"><use href="#icon-ai-work"></use></svg>AI work</button>
+            <button type="button" data-section="inbox"><svg class="ui-icon" aria-hidden="true"><use href="#icon-envelope"></use></svg>Inbox</button>
+          </nav>
           <div class="app-main">
           <div id="jobs-view" class="jobs-view">
         <nav class="app-nav" aria-label="Job navigation">
           <button class="nav-button active" data-tab="jobs" aria-current="page"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg> Discover jobs</button>
-          <button class="nav-button" data-tab="saved"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg> Saved <span id="saved-count" class="count">0</span></button>
+          <button class="nav-button" data-tab="saved"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-bookmark"></use></svg> Saved <span id="saved-count" class="count">0</span></button>
         </nav>
         <div class="content" id="content">
           <section class="list-pane" id="list-pane" aria-label="Job results">
@@ -115,7 +129,14 @@
                 <button data-filter="full-time" aria-pressed="false">Full-time</button>
                 <button data-filter="remote" aria-pressed="false">Remote</button>
               </div>
-              <div class="results-meta"><span id="results-count" aria-live="polite"></span><span>Most relevant</span></div>
+              <div class="job-extra-filters" aria-label="More job filters">
+                <select id="job-role" aria-label="Type of role"><option value="">Type of role</option><option value="Engineering">Engineering</option><option value="Data & analytics">Data &amp; analytics</option><option value="Design">Design</option><option value="Quality assurance">Quality assurance</option></select>
+                <select id="job-location" aria-label="Location"><option value="">Location</option><option>Chicago, IL</option><option>Charlotte, NC</option><option>Raleigh, NC</option><option>Atlanta, GA</option><option>Remote</option></select>
+                <select id="job-workplace" aria-label="On-site or remote"><option value="">On-site / remote</option><option>On-site</option><option>Hybrid</option><option>Remote</option></select>
+                <button id="job-collection" class="filter-chip" aria-pressed="false">School collection</button>
+                <button id="job-clear" class="text-button" type="button">Clear</button>
+              </div>
+              <div class="results-meta"><span id="results-count" aria-live="polite"></span><select id="job-sort" aria-label="Sort jobs"><option value="relevance">Relevance</option><option value="newest">Newest</option></select></div>
             </div>
             <div class="job-list" id="job-list"></div>
           </section>
@@ -137,6 +158,8 @@
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="model.js" defer></script>
   <script src="sections.js" defer></script>
+  <script src="activity.js" defer></script>
+  <script src="activity-ui.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

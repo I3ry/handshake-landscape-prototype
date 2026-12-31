@@ -84,6 +84,14 @@
     'log-out':{title:'Log out',intro:'You have opened the demo sign-out screen.',cards:[
       {title:'Demo session',meta:'No real account is signed in',description:'You can return to the prototype. This screen does not sign you out of any real service or delete your demo activity.',destination:'home',action:'Return to demo'}]}
   });
-  const sectionIds=[...navigationIds,...accountIds];
+  const mobileAccountIds=['notifications','saved','resume-optimizer'];
+  Object.assign(pages,{
+    notifications:{title:'Notifications',intro:'Updates and reminders from your fictional career activity.',cards:[]},
+    saved:{title:'Saved',intro:'Find the jobs, events and posts you have bookmarked.',cards:[]},
+    'resume-optimizer':{title:'Resume optimizer',intro:'Practice reviewing a fictional resume without uploading personal information.',cards:[
+      {title:'Sample resume review',meta:'Demo career resource',description:'Check a fictional resume for clear project descriptions, relevant skills and measurable outcomes.',action:'Review sample resume',done:'Sample review completed'},
+      {title:'Manage sample documents',meta:'Documents',description:'View the demo resume record and its fictional visibility settings.',destination:'documents',action:'Open documents'}]}
+  });
+  const sectionIds=[...navigationIds,...accountIds,...mobileAccountIds];
   const api={pages,navigationIds,accountIds,sectionIds};if(typeof module==='object'&&module.exports)module.exports=api;else root.CareerSections=api;
 })(typeof globalThis==='object'?globalThis:this);
